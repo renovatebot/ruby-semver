@@ -36,6 +36,8 @@ test('gt', () => {
   checkAsymmetric(gt, '2.2', '2.1');
   checkAsymmetric(gt, '2.2.1', '2.2.0');
   checkAsymmetric(gt, '3.0.0.rc2', '3.0.0.rc1');
+  checkAsymmetric(gt, '1.0.0.rc1', '1.0.0.RC2');
+  checkAsymmetric(gt, '6.0.0.prev6', '6.0.0.preV5');
   checkAsymmetric(gt, '3.0.0-rc.2', '3.0.0-rc.1');
   checkAsymmetric(gt, '3.0.0.rc1', '3.0.0.beta');
   checkAsymmetric(gt, '3.0.0-rc.1', '3.0.0-beta');
@@ -107,6 +109,7 @@ test('valid', () => {
 test('satisfies', () => {
   expect(satisfies('1.2', '>= 1.2')).toBe(true);
   expect(satisfies('1.2.3', '~> 1.2.1')).toBe(true);
+  expect(satisfies('1.0.0.rc4', '~> 1.0.0.RC3')).toBe(true);
   expect(satisfies('1.2.7', '1.2.7')).toBe(true);
   expect(satisfies('1.1.6', '>= 1.1.5, < 2.0')).toBe(true);
 
@@ -120,6 +123,8 @@ test('satisfies', () => {
 });
 
 test('maxSatisfying', () => {
+  expect(max(['1.0.0.RC3', '1.0.0.rc4'], '>= 1.0.0.RC1')).toBe('1.0.0.rc4');
+
   expect(max(['2.1.5', '2.1.6'], '~> 2.1')).toBe('2.1.6');
 
   expect(max(['2.1.6', '2.1.5'], '~> 2.1.6')).toBe('2.1.6');
