@@ -507,8 +507,8 @@ export class Version {
     let i = 0;
 
     while (i <= limit) {
-      let lhs = lhsegments[i] || 0;
-      let rhs = rhsegments[i] || 0;
+      const lhs = lhsegments[i] || 0;
+      const rhs = rhsegments[i] || 0;
       i += 1;
 
       if (lhs === rhs) {
@@ -524,9 +524,8 @@ export class Version {
         return 1;
       }
 
-      lhs = lhs.toString();
-      rhs = rhs.toString();
-      return lhs.localeCompare(rhs, undefined, { numeric: true });
+      // RubyGems compares numbers numerically and ASCII letter segments by code point.
+      return lhs < rhs ? -1 : 1;
     }
     /* c8 ignore next 2 */
     return 0;
